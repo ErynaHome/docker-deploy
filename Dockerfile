@@ -1,12 +1,34 @@
+
+
+# 빌드 단계
+FROM eclipse-temurin:17-jdk AS build
+WORKDIR /app
+COPY . .
+RUN chmod +x ./mvnw
+RUN ./mvnw clean package -DskipTests
+
+# 실행 단계
+FROM eclipse-temurin:17-jdk
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java","-jar","app.jar"]
+
+
+
+
+
+
+
 # JDK안에는 자바를 실행하는 java.exe프로그램 있어요!
 
-FROM eclipse-temurin:17-jdk
+# FROM eclipse-temurin:17-jdk
 
-WORKDIR /phonebook
+# WORKDIR /phonebook
 
-COPY target/Day71_springboot-0.0.1-SNAPSHOT.jar phone.jar
+# COPY target/Day71_springboot-0.0.1-SNAPSHOT.jar phone.jar
 
-CMD [ "java","-jar" ,"phone.jar" ]
+# CMD [ "java","-jar" ,"phone.jar" ]
 
 # 도커로 Mysql이나 Redis를 써야할 때 
 # 도커로 이미지가 만들어지면 localhost 단어 서버 자기 자신(spring boot mysql 없는데!)
