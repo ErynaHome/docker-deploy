@@ -1,0 +1,57 @@
+# 깃허브 액션 화면에서 표시는 이름이다! 
+# 자동으로 빌드해주는 라이브러리 이름 github Actions 
+# name : CI
+
+# # 이 파일이 언제 자동화 실행 될지 정해야된다.
+# # main 브랜치에 push가 일어나면 자동으로 실행해라!
+# # 
+# on:
+#   push:
+#     branches : [ main ]
+# # main브래치로 PR 생성/수정 시 실행
+#   pull_request:
+#     branches : [ main ]
+
+# # 실제 어떤 작업들을 할지 작성을 해야된다. 
+# # 빌드, 테스트,배포도 해야된다. 어떤작업할 지 작성해라!
+# jobs:
+#   build:
+#     # 어떤 운영체제에서 실행할지 작성해라!
+#     # 빌드와 테스트 진행을 위해서 임시 서버를 사용하는데 그 서버가 우툰투
+#     #  우툰투의 최신버전 OS환경으로 만들어서 실행하겠다.
+#     runs-on: ubuntu-latest
+#     steps:
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest    # 자동 빌드와 테스트를 하는 임시서버를 리눅스!
+
+    steps:
+    - name: 코드 체크아웃            
+      uses: actions/checkout@v4   #깃허브 저장소의 코드를 임시서버로 내려받아라!
+
+    - name: Java 17 설치           # 자바환경 세팅!
+      uses: actions/setup-java@v4
+      with:
+        java-version: '17'
+        distribution: 'temurin'
+
+    - name: Maven 실행 권한 부여
+      run: chmod +x ./mvnw         #리눅스에서 실행을 해야되니깐 실행파일로 변하는 권한
+
+    - name: Maven 빌드
+      run: ./mvnw clean package -DskipTests
+
+    - name: Docker 이미지 빌드
+      run: docker build -t day70-springboot .
+
+    - name: 빌드 완료
+      run: echo "✅ 빌드 성공!"
