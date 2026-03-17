@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 
 import com.yonsai.Day71_springboot.entity.Contact;
 import com.yonsai.Day71_springboot.service.MainService;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @Controller // 모든 URL을 처리하는 클래스!
 public class MainController {
@@ -123,6 +125,14 @@ public class MainController {
 		
 		return "page";
 	}
+
+	@GetMapping("/deploy")
+	public String  testDeploy(){
+		return "deploy";
+	}
+
+
+
 	
 
 }
