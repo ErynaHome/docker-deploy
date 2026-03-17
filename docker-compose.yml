@@ -1,0 +1,31 @@
+#원래는 도커에서 mysql,springboot,redis이런 도구들을 실행하려면
+# 각각 
+# docker run mysql
+# docker run springweb
+# docker run redis
+
+# 위에서 처럼 따로따로 실행하면 더럽게 힘들죠
+# 그래서 나온게 도커 컴포즈
+#  - 여러 컨테이너들을(이미지)을 한번에 실행하는 도구!
+
+# 도커 컴포즈 파일안에서도 어떤 서비스를 한꺼번에 실행할 지 작성하면 된다.
+services:
+
+  spring:
+    build: .
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/phonebook?serverTimezone=Asia/Seoul
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: 1234
+
+  mysql:
+    image: mysql:8
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_DATABASE: phonebook
+
